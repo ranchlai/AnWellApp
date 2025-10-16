@@ -1,0 +1,3 @@
+*.json
+!LegalPal/combined.json
+build/

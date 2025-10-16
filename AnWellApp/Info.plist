@@ -5,6 +5,15 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
+		<string>location</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>安好需要获取您的位置信息以便与家人共享位置，保障安全。</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>安好需要持续获取您的位置信息，以便在紧急情况下及时通知家人。</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>安好需要持续获取您的位置信息，以便在紧急情况下及时通知家人。</string>
+	<key>NSMotionUsageDescription</key>
+	<string>安好需要访问您的运动数据以检测跌倒等紧急情况。</string>
 </dict>
 </plist>

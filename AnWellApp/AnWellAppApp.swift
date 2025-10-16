@@ -6,27 +6,23 @@
 //
 
 import SwiftUI
-import SwiftData
+import UserNotifications
 
 @main
 struct AnWellAppApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+    @StateObject private var viewModel = AppViewModel()
+    
+    init() {
+        // 请求通知权限
+        NotificationManager.shared.requestAuthorization { granted in
+            print("通知权限: \(granted ? "已授予" : "未授予")")
         }
-    }()
+    }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(viewModel)
         }
-        .modelContainer(sharedModelContainer)
     }
 }
